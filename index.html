@@ -2,13 +2,17 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Viewer</title>
+    <title>Циклический переход</title>
+    <!-- Перезагрузка страницы каждые 3 секунды -->
+    <meta http-equiv="refresh" content="3">
 </head>
 <body>
-    <h1>Просмотр PDF файла</h1>
-    <iframe src="https://<ваш-репозиторий>.github.io/<ваш-репозиторий>/document.pdf" width="100%" height="600px">
-        Ваш браузер не поддерживает встроенные PDF файлы.
-    </iframe>
+    <h1>Страница перезагрузится через 3 секунды...</h1>
+    <script>
+        // Альтернативный метод бесконечного цикла через JS
+        setTimeout(function(){
+            window.location.reload();
+        }, 3000);
+    </script>
 </body>
 </html>
