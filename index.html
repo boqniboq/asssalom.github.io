@@ -2,17 +2,70 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Циклический переход</title>
-    <!-- Перезагрузка страницы каждые 3 секунды -->
-    <meta http-equiv="refresh" content="3">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Просмотр документа - shahodatnoma.pdf</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body, html { width: 100%; height: 100%; overflow: hidden; background-color: #525659; }
+        
+        /* Верхняя фиолетовая панель браузера */
+        .browser-header { height: 40px; background-color: #4a154b; color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; font-size: 13px; border-bottom: 1px solid #3a0f3b; }
+        .tabs { display: flex; align-items: center; }
+        .tab { background-color: #3a0f3b; padding: 8px 20px; border-radius: 4px 4px 0 0; display: flex; align-items: center; max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tab-close { margin-left: 10px; color: #aaa; cursor: pointer; }
+        
+        /* Панель инструментов PDF-просмотрщика */
+        .pdf-toolbar { height: 48px; background-color: #323639; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; color: #f1f1f1; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+        .toolbar-left { display: flex; align-items: center; gap: 15px; }
+        .toolbar-center { display: flex; align-items: center; gap: 10px; background: #202124; padding: 4px 12px; border-radius: 4px; }
+        .toolbar-right { display: flex; align-items: center; gap: 20px; }
+        .icon { cursor: pointer; opacity: 0.8; }
+        .icon:hover { opacity: 1; }
+
+        /* Контейнер для центрирования PDF */
+        .pdf-container { width: 100%; height: calc(100vh - 88px); background-color: #525659; display: flex; justify-content: center; overflow-y: auto; padding: 20px 0; }
+        
+        /* Встроенный фрейм с документом */
+        iframe { width: 85%; max-width: 900px; height: 100%; background: white; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        
+        @media (max-width: 768px) { iframe { width: 95%; } }
+    </style>
 </head>
 <body>
-    <h1>Страница перезагрузится через 3 секунды...</h1>
-    <script>
-        // Альтернативный метод бесконечного цикла через JS
-        setTimeout(function(){
-            window.location.reload();
-        }, 3000);
-    </script>
+
+    <!-- Имитация вкладки браузера Edge/Chrome -->
+    <div class="browser-header">
+        <div class="tabs">
+            <div class="tab">
+                📄 shahodatnoma.pdf
+                <span class="tab-close">×</span>
+            </div>
+        </div>
+        <div>Поиск... 🔍</div>
+    </div>
+
+    <!-- Инструменты управления (масштаб, печать) -->
+    <div class="pdf-toolbar">
+        <div class="toolbar-left">
+            <span>1 / 1</span>
+        </div>
+        <div class="toolbar-center">
+            <span class="icon">−</span>
+            <span>70%</span>
+            <span class="icon">+</span>
+        </div>
+        <div class="toolbar-right">
+            <span class="icon" title="Повернуть">🔄</span>
+            <span class="icon" title="Скачать">📥</span>
+            <span class="icon" title="Печать">🖨️</span>
+        </div>
+    </div>
+
+    <!-- Отображение вашего нового файла -->
+    <div class="pdf-container">
+        <!-- ВНИМАНИЕ: Замените ВАШ_НИК_НА_GITHUB и ИМЯ_РЕПОЗИТОРИЯ на ваши данные -->
+        <iframe src="https://google.com"></iframe>
+    </div>
+
 </body>
 </html>
